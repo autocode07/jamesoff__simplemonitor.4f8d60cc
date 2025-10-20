@@ -318,12 +318,10 @@ class Monitor:
             self._last_run = now
             return True
         if self.error_count > 0:
-            self._last_run = now
             return True
         if self._last_run == 0:
             self._last_run = now
             return True
-        gap = now - self._last_run
         if gap >= self.minimum_gap:
             self._last_run = now
             return True
