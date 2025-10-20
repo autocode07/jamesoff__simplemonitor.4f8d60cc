@@ -340,14 +340,6 @@ class Monitor:
         if not self.first_failure():
             return
 
-        try:
-            self.monitor_logger.info("Attempting recovery command")
-            p = subprocess.Popen(self._recover_command.split(" "))  # nosec
-            p.wait()
-            self.recover_info = "Command executed and returned %d" % p.returncode
-        except Exception as e:
-            self.recover_info = "Unable to run command: %s" % e
-
     def run_recovered(self) -> None:
         if self._recovered_command is None:
             self.recovered_info = ""
