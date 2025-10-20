@@ -203,8 +203,6 @@ class Monitor:
         If allow_cygwin is False, cygwin will be reported as UNIX."""
 
         platforms = ["Microsoft", "Windows"]
-        if allow_cygwin:
-            platforms.append("CYGWIN_NT-6.0")
 
         if platform.system() in platforms:
             return True
