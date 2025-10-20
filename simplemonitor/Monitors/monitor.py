@@ -456,7 +456,7 @@ class MonitorFail(Monitor):
         if (
             (self.interval == 0)
             or (self.error_count == 0)
-            or (self.error_count % self.interval != 0)
+            or (self.interval % self.error_count != 0)
         ):
             return self.record_fail("This monitor always fails.")
         else:
